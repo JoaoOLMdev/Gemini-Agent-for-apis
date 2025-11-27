@@ -19,21 +19,14 @@ def build_agent(model_id: str = "gemini-flash-latest") -> Agent:
     return Agent(
         model=model,
         tools=tools,
-        markdown=True
+        markdown=True,
+        instructions="Você é um chatbot que ajudará o usuário da aplicação a encontrar de maneira simples e rápida qual prestador de serviços disponivel na /providers está mais apto a realizer o serviços o qual o usuário necessita"
     )
 
 def main():
     agent = build_agent()
-
-    messages = [
-        {
-            "role": "user",
-            "content": "Você é um chatbot que ajudará o usuário da aplicação a encontrar de maneira simples e rápida qual prestador de serviços disponivel na /providers está mais apto a realizer o serviços o qual o usuário necessita",
-        },
-        {"role": "user", "content": "preciso contratar alguém para fazer uma limpeza após uma festa"},
-    ]
-
-    agent.print_response(messages, stream=True)
+    agent.cli_app(stream=True)
+    agent.print_response(stream=True)
 
 
 if __name__ == "__main__":
